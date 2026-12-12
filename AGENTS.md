@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Keep the personal website as one page with anchor sections in src/routes/index.tsx; the owner explicitly requests a single-page portfolio.
+- Keep contact configuration and shared input validation in src/lib/contact.ts so real contact details can be added without changing layout.
+- Persist contact enquiries through src/lib/contact.functions.ts before owner notification; public visitors must never read contact_submissions.
+- Use semantic color and typography tokens from src/styles.css for the editorial visual system.
