@@ -173,6 +173,11 @@
   --ink: oklch(0.23 0.012 95);
   --paper: oklch(0.95 0.015 85);
   --olive: oklch(0.46 0.045 112);
+  --cover: oklch(0.004 0.0005 90);
+  --cover-foreground: oklch(0.97 0.008 88);
+  --cover-muted: oklch(0.62 0.014 88);
+  --cover-line: oklch(0.24 0.012 92);
+  --cover-accent: oklch(0.74 0.075 112);
 }
 body { margin: 0; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 html { scroll-behavior: smooth; scroll-padding-top: 105px; }
@@ -222,6 +227,29 @@ h1 em,h2 em { font-weight: 400; color: var(--olive); }
 .expertise-strip { background: var(--paper); margin-top: 25px; padding: 27px max(34px,calc((100vw - 1092px)/2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; }
 .expertise-strip > span:not(.strip-star) { color: var(--muted-foreground); font-size: 11px; }
 .strip-star { font-size: 27px; color: var(--olive); }
+
+/* Cover / sección 1: negro cálido que continúa el fondo de la fotografía. El resto de la página conserva su fondo claro. */
+.cover { background: var(--cover); color: var(--cover-foreground); }
+.cover .site-header { border-bottom-color: var(--cover-line); }
+.cover .wordmark span { color: var(--cover-muted); }
+.cover .desktop-nav a:hover { color: var(--cover-accent); }
+.cover .header-contact { border-bottom-color: var(--cover-foreground); }
+.cover .header-contact:hover { color: var(--cover-accent); }
+.cover .eyebrow { color: var(--cover-accent); }
+.cover h1 em { color: var(--cover-accent); }
+.cover .hero-intro { color: var(--cover-foreground); }
+.cover .hero-description { color: var(--cover-muted); }
+.cover .button-primary { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.cover .button-primary:hover { background: transparent; color: var(--cover-foreground); border-color: var(--cover-line); }
+.cover .text-link:hover { color: var(--cover-accent); }
+.cover .hero-specialties { color: var(--cover-muted); }
+.cover .hero-specialties span { color: var(--cover-line); }
+.cover .discover { color: var(--cover-muted); }
+.cover .discover:hover { color: var(--cover-foreground); }
+.cover .portrait-panel { background: var(--cover); }
+.cover .portrait-dot { background: var(--cover-accent); }
+.cover .mobile-nav { background: var(--cover); border-bottom-color: var(--cover-line); }
+.cover :focus-visible { outline-color: var(--cover-accent); }
 h2 { font-size: 43px; line-height: 1.17; }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 75px; }
 .section-label h2 { margin-top: 24px; }

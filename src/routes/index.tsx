@@ -49,13 +49,16 @@ function Index() {
   }
   return <div className="site-shell">
     <a className="skip-link" href="#contenido">Ir al contenido</a>
+    <div className="cover">
     <header className="site-header"><a href="#inicio" className="wordmark">Óscar Javier López<span>PERSONAS · PROCESOS · CRECIMIENTO</span></a>
       <nav aria-label="Navegación principal" className="desktop-nav">{nav.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
       <a href="#contacto" className="header-contact">Hablemos <ArrowUpRight size={16}/></a>
       <button className="menu-toggle" aria-label={menu ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button>
       {menu && <nav aria-label="Navegación móvil" className="mobile-nav">{nav.map(([label,id]) => <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>{label}</a>)}<a href="#contacto" onClick={() => setMenu(false)}>Hablemos de tu proyecto</a></nav>}
     </header>
+    </div>
     <main id="contenido">
+      <div className="cover">
       <section id="inicio" className="hero section-wrap">
         <div className="hero-copy"><div className="eyebrow"><span className="tiny-line"/> UNA VISIÓN HUMANA DEL NEGOCIO DIGITAL</div>
           <h1>Buenas experiencias.<br/>Mejores procesos.<br/><em>Más posibilidades.</em></h1>
@@ -68,6 +71,7 @@ function Index() {
         </div>
         <a className="discover" href="#sobre-mi"><ArrowDown size={15}/> Descubre cómo puedo ayudarte</a>
       </section>
+      </div>
       <div className="expertise-strip"><div>Una buena experiencia empieza por escuchar.</div><span>Claridad en los procesos. Cercanía en las relaciones.</span><span className="strip-star">✳</span></div>
       <section id="sobre-mi" className="about section-wrap section-space"><div className="section-label"><span>01 / SOBRE MÍ</span><h2>Detrás de cada<br/>proceso, <em>hay personas.</em></h2></div><div className="about-content"><p className="large-copy">Creo en los negocios que crecen sin perder de vista a las personas que los hacen posibles.</p><p>Mi trayectoria conecta la atención al cliente, el soporte técnico, el liderazgo de equipos y los procesos comerciales. En cada etapa he aprendido a escuchar mejor, adaptarme y encontrar maneras más claras de trabajar.</p><p>Hoy reúno esa experiencia para acompañar, de forma independiente, a emprendedores y negocios digitales que quieren cuidar a sus clientes y organizar sus operaciones con intención.</p><div className="about-note"><span className="tiny-line"/> Una mirada estratégica. Un trato cercano.</div></div></section>
       <section id="servicios" className="services-section section-space"><div className="section-wrap"><div className="section-heading"><div><span className="section-kicker">02 / CÓMO PUEDO AYUDARTE</span><h2>Tu negocio, <em>mejor acompañado.</em></h2></div><p>Soluciones que conectan a las personas,<br/>ordenan procesos y abren oportunidades.</p></div><div className="services-list">{services.map((service, index) => <article className={`service-row ${expanded === index ? 'is-open' : ''}`} key={service.title}><button className="service-toggle" onClick={() => setExpanded(expanded === index ? null : index)} aria-expanded={expanded === index} aria-controls={`service-${index}`}><span className="service-number">0{index+1}</span><span className="service-title">{service.title}</span><span className="service-tag">{service.tag}</span><span className="service-icon">{expanded === index ? <Minus size={20}/> : <Plus size={20}/>}</span></button><div id={`service-${index}`} hidden={expanded !== index} className="service-detail"><p>{service.description}</p><div><ul>{service.benefits.map(benefit => <li key={benefit}><Check size={14}/>{benefit}</li>)}</ul><a href="#contacto" className="text-link" onClick={() => {setSelected(service.title); mutation.reset();}}>Conversemos sobre este servicio <ArrowUpRight size={16}/></a></div></div></article>)}</div><div className="services-footnote">Para emprendedores, empresas digitales, academias online y consultores.</div></div></section>
