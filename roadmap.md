@@ -2,4 +2,5 @@
 - [x] Crear página editorial de seis secciones con navegación móvil.
 - [x] Guardar consultas y comprobar formulario y notificación al propietario.
 - [x] Comprobar escritorio, móvil y pruebas.
-- [ ] Incorporar fotografía, correo y WhatsApp reales cuando Óscar los facilite.
+- [x] Incorporar correo y WhatsApp reales facilitados por Óscar.
+- [ ] Incorporar fotografía profesional cuando Óscar la facilite.
