@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const contactDetails = { email: '', whatsapp: '', portrait: '' };
+export const contactDetails = { email: 'contacto@oscarjavierlopez.com', whatsapp: '', portrait: '' };
 export const serviceNames = ['Customer Experience', 'Sales Support', 'Appointment Setting', 'Digital Operations', 'Customer Success', 'Colaboración'] as const;
 export const contactSchema = z.object({
   name: z.string().trim().min(2, 'Escribe tu nombre (al menos 2 caracteres).').max(100),
