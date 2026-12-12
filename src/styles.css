@@ -210,7 +210,7 @@ h1 em,h2 em { font-weight: 400; color: var(--olive); }
 .hero-specialties { font-size: 9px; color: var(--muted-foreground); margin-top: 43px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .hero-specialties span { color: var(--border); }
 .portrait-panel { background: var(--ink); color: var(--paper); position: relative; height: 520px; overflow: hidden; }
-.portrait-panel img { object-fit: cover; height: 100%; width: 100%; filter: grayscale(1); }
+.portrait-panel img { object-fit: cover; object-position: 50% 18%; height: 100%; width: 100%; }
 .portrait-arch { position: absolute; inset: 58px 50px -75px; border: 1px solid color-mix(in oklch,var(--paper) 15%,transparent); border-radius: 200px 200px 0 0; background: radial-gradient(ellipse at 60% 50%, color-mix(in oklch,var(--olive) 30%,transparent),transparent 70%); }
 .portrait-type { position: absolute; top: 110px; left: 45px; font: 68px/1.06 var(--font-serif); letter-spacing: -2px; }
 .portrait-type em { color: oklch(0.77 0.034 85); }
