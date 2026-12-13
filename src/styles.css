@@ -250,6 +250,7 @@ h1 em,h2 em { font-weight: 400; color: var(--olive); }
 .cover .portrait-dot { background: var(--cover-accent); }
 .cover .mobile-nav { background: var(--cover); border-bottom-color: var(--cover-line); }
 .cover :focus-visible { outline-color: var(--cover-accent); }
+.cover .menu-toggle { color: var(--cover-foreground); }
 h2 { font-size: 43px; line-height: 1.17; }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 75px; }
 .section-label h2 { margin-top: 24px; }
