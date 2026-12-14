@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import portraitAsset from '@/assets/oscar_portrait.png.asset.json';
+import portraitAsset from '@/assets/oscar_portrait.png';
 
 export const contactDetails = {
   email: 'contacto@oscarjavierlopez.com',
