@@ -1,5 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
-import { createRouter } from "@tanstack/react-router";
+import { createRouter } from basepath: '/scar-javier-l-pez/',   ;
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () => {
