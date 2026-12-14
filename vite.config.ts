@@ -5,6 +5,9 @@ import tsConfigPaths from 'vite-tsconfig-paths'
 
 export default defineConfig({
   base: '/scar-javier-l-pez/',
+  build: {
+    cssMinify: 'esbuild',
+  },
   plugins: [
     tsConfigPaths({ projects: ['./tsconfig.json'] }),
     tanstackStart({
