@@ -6,7 +6,7 @@ export const contactDetails = {
   whatsapp: '+50578094470',
   linkedin: 'https://www.linkedin.com/in/soyoscarjavierlopez',
   instagram: 'https://www.instagram.com/soyoscarjavierlopez/',
-  portrait: portraitAsset.url,
+  portrait: portraitAsset,
 };
 export const serviceNames = ['Customer Experience', 'Sales Support', 'Appointment Setting', 'Digital Operations', 'Customer Success', 'Colaboración'] as const;
 export const contactSchema = z.object({
