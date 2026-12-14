@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { useMutation } from '@tanstack/react-query';
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowUpRight, ArrowDown, ArrowRight, Check, Menu, X, MessageCircle, Mail, Plus, Minus, Linkedin, Instagram } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Check, Menu, X, MessageCircle, Mail, Plus, Minus, Linkedin, Instagram } from 'lucide-react';
 import { contactDetails, contactSchema, serviceNames } from '@/lib/contact';
 import { submitContact } from '@/lib/contact.functions';
 
@@ -80,9 +80,8 @@ function Index() {
           <div className="hero-specialties">Digital Business Operations <span>/</span> Customer Experience <span>/</span> Client Support</div>
         </div>
         <div className="portrait-panel">{contactDetails.portrait ? <img src={contactDetails.portrait} alt="Óscar Javier López" fetchPriority="high" width={520} height={680}/> : <><div className="portrait-arch"/><div className="portrait-type">El lado<br/><em>humano</em><br/>del negocio.</div></>}
-          <div className="portrait-bottom"><span>ESTRATEGIA CON CERCANÍA.</span>{!contactDetails.portrait && <span>Espacio para mi fotografía</span>}</div>
+          <div className="portrait-bottom">{!contactDetails.portrait && <span>Espacio para mi fotografía</span>}</div>
         </div>
-        <a className="discover" href="#sobre-mi"><ArrowDown size={15}/> Descubre cómo puedo ayudarte</a>
       </section>
       </div>
       <div className="expertise-strip"><div>Una buena experiencia empieza por escuchar.</div><span>Claridad en los procesos. Cercanía en las relaciones.</span><span className="strip-star">✳</span></div>

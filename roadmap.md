@@ -4,7 +4,10 @@
 - [x] Comprobar escritorio, móvil y pruebas.
 - [x] Incorporar correo y WhatsApp reales facilitados por Óscar.
 - [x] Incorporar fotografía profesional facilitada por Óscar.
-- [ ] Fijar el menú y hacerlo compacto al desplazarse.
-- [ ] Mejorar la legibilidad de nombre, textos y experiencia.
-- [ ] Añadir LinkedIn e Instagram y simplificar rótulos y fotografía.
-- [ ] Comprobar los cambios en escritorio y móvil.
+- [x] Fijar el menú y hacerlo compacto al desplazarse.
+- [x] Mejorar la legibilidad de nombre, textos y experiencia.
+- [x] Añadir LinkedIn e Instagram y simplificar rótulos y fotografía.
+- [x] Poner el rótulo del nombre en dorado y quitar las dos leyendas de la portada.
+- [x] Dorar los botones de la portada con verde oliva al pasar el mouse.
+- [x] Subir un punto más el texto de apoyo en toda la página.
+- [x] Comprobar los cambios en escritorio y móvil.
