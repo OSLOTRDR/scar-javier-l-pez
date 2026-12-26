@@ -1,4 +1,5 @@
 # Tareas
+- [x] Corregir el envío del formulario, redirigir el enlace anterior y comprobar guardado, aviso y validación.
 - [x] Crear página editorial de seis secciones con navegación móvil.
 - [x] Guardar consultas y comprobar formulario y notificación al propietario.
 - [x] Comprobar escritorio, móvil y pruebas.

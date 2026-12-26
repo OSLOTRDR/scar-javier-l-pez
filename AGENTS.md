@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Serve the app and RPCs at the domain root; retain the old portfolio URL as a redirect and normalize legacy RPCs without losing bodies or security headers. Static hosting cannot run contact server functions.
 - Keep the personal website as one page with anchor sections in src/routes/index.tsx; the owner explicitly requests a single-page portfolio.
 - Keep contact configuration and shared input validation in src/lib/contact.ts so real contact details can be added without changing layout.
 - Persist contact enquiries through src/lib/contact.functions.ts before owner notification; public visitors must never read contact_submissions.

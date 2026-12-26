@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { normalizeServerFunctionRequest } from "./lib/server-request";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -50,8 +51,14 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+      if ((request.method === 'GET' || request.method === 'HEAD') && /^\/scar-javier-l-pez\/?$/.test(url.pathname)) {
+        url.pathname = '/';
+        return Response.redirect(url, 308);
+      }
       const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
+      const normalized = normalizeServerFunctionRequest(request);
+      const response = await handler.fetch(normalized, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);

@@ -5,7 +5,6 @@ import tsConfigPaths from 'vite-tsconfig-paths'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: '/scar-javier-l-pez/',
   build: {
     cssMinify: 'esbuild',
   },
