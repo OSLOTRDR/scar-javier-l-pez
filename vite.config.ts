@@ -17,10 +17,16 @@ export default defineConfig({
   plugins: [
     tsConfigPaths({ projects: ['./tsconfig.json'] }),
     tanstackStart({
-      prerender: {
+      spa: {
         enabled: true,
-        crawlLinks: false,
-        failOnError: false,  // ← evita que el bug de prerender rompa el build
+        prerender: {
+          enabled: true,
+          outputPath: '/index.html',
+          crawlLinks: false,
+        },
+      },
+      prerender: {
+        enabled: false,
       },
     }),
     viteReact(),
