@@ -3,7 +3,6 @@ import tsConfigPaths from 'vite-tsconfig-paths'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  nitro: { preset: 'vercel' },
   vite: {
     build: {
       cssMinify: 'esbuild',
