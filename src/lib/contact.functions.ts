@@ -6,16 +6,7 @@ export const submitContact = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
     const id = crypto.randomUUID();
-    const { error } = await supabaseAdmin
-      .from('contact_submissions')
-      .insert({
-        id,
-        name: data.name,
-        email: data.email,
-        service: data.service,
-        message: data.message,
-      });
-
+    const { error } = await supabaseAdmin.from('contact_submissions').insert({ id, name: data.name, email: data.email, service: data.service, message: data.message });
     if (error) return { ok: false };
 
     if (!data.trap) {
