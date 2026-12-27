@@ -13,3 +13,4 @@
 - [x] Subir un punto más el texto de apoyo en toda la página.
 - [x] Comprobar los cambios en escritorio y móvil.
 - [x] Poner en negritas el rótulo bajo el nombre y subir un punto más el texto de relleno y las citas.
+- [x] Aumentar un punto todo el texto excepto títulos y subtítulos de cada bloque.
