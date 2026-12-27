@@ -1,6 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
 import { contactSchema } from './contact';
-import nodemailer from 'nodemailer';
 
 export const submitContact = createServerFn({ method: 'POST' })
   .inputValidator((input: unknown) => contactSchema.parse(input))
@@ -20,23 +19,26 @@ export const submitContact = createServerFn({ method: 'POST' })
     if (error) return { ok: false };
 
     if (!data.trap) {
-      const transporter = nodemailer.createTransport({
-        host: 'smtp.mx.cloudflare.net',
-        port: 465,
-        secure: true,
-        auth: {
-          user: 'api_token',
-          pass: process.env.CF_API_TOKEN!,
+      const res = await fetch('https://api.cloudflare.com/email/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${process.env.CF_API_TOKEN}`,
+          'Content-Type': 'application/json',
         },
+        body: JSON.stringify({
+          from: 'Contacto Web <contacto@oscarjavierlopez.com>',
+          to: ['contacto@oscarjavierlopez.com'],
+          reply_to: data.email,
+          subject: 'Nueva consulta de tu página personal',
+          text: `Nombre: ${data.name}\nCorreo: ${data.email}\nInterés: ${data.service}\n\n${data.message}`,
+        }),
       });
 
-      await transporter.sendMail({
-        from: '"Contacto Web" <contacto@oscarjavierlopez.com>',
-        to: 'contacto@oscarjavierlopez.com',
-        replyTo: data.email,
-        subject: 'Nueva consulta de tu página personal',
-        text: `Nombre: ${data.name}\nCorreo: ${data.email}\nInterés: ${data.service}\n\n${data.message}`,
-      });
+      if (!res.ok) {
+        const err = await res.text();
+        console.error('Cloudflare Email error:', err);
+        return { ok: false };
+      }
     }
 
     return { ok: true };
