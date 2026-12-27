@@ -1,12 +1,16 @@
-import { createRouter as createTanStackRouter } from '@tanstack/react-router'
-import { routeTree } from './routeTree.gen'
+import { QueryClient } from "@tanstack/react-query";
+import { createRouter } from "@tanstack/react-router";
+import { routeTree } from "./routeTree.gen";
 
-const BASEPATH = '/scar-javier-l-pez'
+export const getRouter = () => {
+  const queryClient = new QueryClient();
 
-export function getRouter() {
-  return createTanStackRouter({
+  const router = createRouter({
     routeTree,
-    basepath: BASEPATH,
-    // ...resto de las opciones que ya tengas
-  })
-}   
+    context: { queryClient },
+    scrollRestoration: true,
+    defaultPreloadStaleTime: 0,
+  });
+
+  return router;
+};
